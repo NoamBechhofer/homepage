@@ -8,34 +8,35 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Clipboard, RefreshCw } from "feather-icons-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+
+async function generateSecret(): Promise<string> {
+  const bytes = crypto.getRandomValues(new Uint32Array(8));
+  const digest = await crypto.subtle.digest("SHA-256", bytes.buffer);
+
+  return Array.from(new Uint8Array(digest), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+}
 
 export default function Page() {
-  const buffer = useRef(new Uint32Array(8));
   const [hash, setHash] = useState<string>();
 
-  function computeSHA256Hash() {
+  async function computeSHA256Hash() {
     setHash(undefined);
-
-    crypto.getRandomValues(buffer.current);
-
-    const computeHash = async () => {
-      const hashBuffer = await window.crypto.subtle.digest(
-        "SHA-256",
-        buffer.current.buffer,
-      );
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      const hashHex = hashArray
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
-      setHash(hashHex);
-    };
-
-    computeHash();
+    setHash(await generateSecret());
   }
 
   useEffect(() => {
-    computeSHA256Hash();
+    let active = true;
+
+    void generateSecret().then((secret) => {
+      if (active) setHash(secret);
+    });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const [clipColor, setClipColor] = useState("");
