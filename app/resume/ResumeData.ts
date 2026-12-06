@@ -9,8 +9,6 @@ export const personalDetails = {
 
 export const contact = {
   address: {
-    address1: "",
-    address2: "",
     city: "Brooklyn",
     state: "NY",
     zip: "11238",
