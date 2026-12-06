@@ -16,7 +16,6 @@ const resume = {
     image: "https://noambechhofer.vercel.app/profile.png",
     label: personalDetails.profession,
     location: {
-      address: `${contact.address.address1}. ${contact.address.address2}.`,
       city: contact.address.city,
       countryCode: contact.address.country,
       postalCode: contact.address.zip,
