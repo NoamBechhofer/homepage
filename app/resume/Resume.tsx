@@ -93,7 +93,6 @@ const Education = () => (
                   )}
                 </div>
               </header>
-              <p>{school.degree}</p>
 
               <h5 className="text-xl">Courses</h5>
               <dl>
