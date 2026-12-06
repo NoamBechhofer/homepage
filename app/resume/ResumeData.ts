@@ -158,6 +158,16 @@ const columbiaUndergrad = {
       link: "https://cs3157.github.io/www/2022-9/",
     },
     {
+      title: "Object Oriented Software Development",
+      description: "UML Modelling, SOLID, Design Patterns. Taken abroad.",
+      link: "https://courseoutline.auckland.ac.nz/dco/course/COMPSCI/230/1233",
+    },
+    {
+      title: "Mathematical Foundations of Computer Science",
+      description: "Automata, Computability, Complexity. Taken abroad.",
+      link: "https://courseoutline.auckland.ac.nz/dco/course/COMPSCI/350/1233",
+    },
+    {
       title: "Operating Systems",
       description: "Extensive Team-based Linux Kernel hacking",
       link: "http://www.cs.columbia.edu/~nieh/teaching/w4118/",
@@ -190,28 +200,7 @@ const columbiaUndergrad = {
   school: "Columbia University",
   schoolUrl: "https://www.columbia.edu/",
 };
-const aucklandStudyAbroad = {
-  courses: [
-    {
-      title: "Object Oriented Software Development",
-      description: "UML Modelling, SOLID, Design Patterns",
-      link: "https://courseoutline.auckland.ac.nz/dco/course/COMPSCI/230/1233",
-    },
-    {
-      title: "Mathematical Foundations of Computer Science",
-      description: "Automata, Computability, Complexity",
-      link: "https://courseoutline.auckland.ac.nz/dco/course/COMPSCI/350/1233",
-    },
-  ],
-  degree: "Study Abroad",
-  gpa: "3.6/4.0",
-  graduation: "2023-06-01",
-  matriculation: "2023-02-01",
-  concentration: "Computer Science",
-  school: "University of Auckland",
-  schoolUrl: "https://www.auckland.ac.nz/",
-};
-export const schools: Education[] = [columbiaUndergrad, aucklandStudyAbroad];
+export const schools: Education[] = [columbiaUndergrad];
 type Skill = string;
 type SkillCategory = string;
 export const skillsToCategories: { [skill: Skill]: SkillCategory[] } = {
