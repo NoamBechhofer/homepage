@@ -49,7 +49,7 @@ export default function Page() {
             setClipColor("");
           }, 1000);
         })
-        .catch((_) => {
+        .catch(() => {
           setClipColor("red");
           setTimeout(() => {
             setClipColor("");
